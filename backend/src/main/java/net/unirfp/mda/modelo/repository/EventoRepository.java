@@ -9,7 +9,7 @@ import net.unirfp.mda.modelo.entidades.Evento;
 
 public interface EventoRepository extends JpaRepository<Evento, Integer>{
 	
-	List<Evento> findByFechaHoraAfterOrderByFechaHoraAsc(LocalDateTime ahora);
+	//List<Evento> findByFechaHoraAfterOrderByFechaHoraAsc(LocalDateTime ahora);
 	
 	
 	

@@ -2,6 +2,8 @@ package net.unirfp.mda.modelo.entidades;
 
 import java.time.LocalDateTime;
 
+import org.hibernate.annotations.CreationTimestamp;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -31,8 +33,9 @@ public class Consulta {
 	private String email;
 	private String asunto;
 	private String mensaje;
+	@CreationTimestamp
 	@Column(name="FECHA_ENVIO")
-	private LocalDateTime fechaEnvio;                 // TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	private LocalDateTime fechaEnvio;           
 	
 	@Builder.Default								 //builder.default para que lombok respete el valor por defecto
 	@Column(name="CONSULTA_ATENDIDA")

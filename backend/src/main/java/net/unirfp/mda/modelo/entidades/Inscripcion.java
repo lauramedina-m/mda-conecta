@@ -2,6 +2,8 @@ package net.unirfp.mda.modelo.entidades;
 
 import java.time.LocalDateTime;
 
+import org.hibernate.annotations.CreationTimestamp;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -35,6 +37,7 @@ public class Inscripcion {
 	@Column(name="SEGUNDO_APELLIDO")
 	private String segundoApellido;             // VARCHAR (60),
 	private String email;                       // VARCHAR (120) NOT NULL
+	@CreationTimestamp
 	@Column(name="FECHA_INSCRIPCION")
 	private LocalDateTime fechaInscripcion;     //TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 	@Builder.Default								 //builder.default para que lombok respete el valor por defecto

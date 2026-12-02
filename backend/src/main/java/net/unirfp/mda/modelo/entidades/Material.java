@@ -1,6 +1,8 @@
 package net.unirfp.mda.modelo.entidades;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+import org.hibernate.annotations.CreationTimestamp;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -33,8 +35,9 @@ public class Material {
 	private String descripcion;
 	@Column(name="RUTA_ARCHIVO_URL")
 	private String rutaArchivoUrl;
+	@CreationTimestamp
 	@Column(name="FECHA_SUBIDA")
-	private LocalDate fechaSubida; //FALTA TIMESTAMP
+	private LocalDateTime fechaSubida; 
 	
 	@ManyToOne
 	@JoinColumn(name = "SUBIDO_POR_ID")

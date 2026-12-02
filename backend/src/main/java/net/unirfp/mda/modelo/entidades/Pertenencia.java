@@ -1,6 +1,9 @@
 package net.unirfp.mda.modelo.entidades;
 
-import java.time.LocalDate;
+
+import java.time.LocalDateTime;
+
+import org.hibernate.annotations.CreationTimestamp;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -30,8 +33,9 @@ public class Pertenencia {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private  Integer idPertenencia;
 	
-	@Column(name = "FECHA_ALTA") //FALTA PONER TIMESTAMP
-	private LocalDate fechaAlta;
+	@CreationTimestamp
+	@Column(name = "FECHA_ALTA") 
+	private LocalDateTime fechaAlta;
 	
 	@ManyToOne
 	@JoinColumn(name="USUARIO_ID")
