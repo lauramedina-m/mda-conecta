@@ -8,7 +8,9 @@ import net.unirfp.mda.modelo.entidades.Consulta;
 
 public interface ConsultaRepository extends JpaRepository<Consulta, Integer>{
 	
-	List<Consulta> findByNombre(String nombre);
+	List<Consulta> findByConsultaAtendidaFalse();
+	long countConsultaAtendida(boolean atendida);
+	
 	
 	
 	
