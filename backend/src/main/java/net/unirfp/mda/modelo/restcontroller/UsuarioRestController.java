@@ -1,5 +1,7 @@
 package net.unirfp.mda.modelo.restcontroller;
 
+import java.util.List;
+
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -22,6 +24,21 @@ public class UsuarioRestController {
 	@GetMapping("/email/{email}")
 	public Usuario porEmail (@PathVariable String email) {
 		return usuService.buscarPorEmail(email);
+	}
+	
+	@GetMapping("/rol/{rol}")
+	public List<Usuario> buscarPorRolNombre(@PathVariable String rol){
+		return usuService.buscarPorRolNombre(rol);
+	}
+	
+	@GetMapping("/primerApellido/{txt}")
+	public List<Usuario>porPrimerApellidoContieneIgnoreCase(@PathVariable String txt){
+		return usuService.buscarPorPrimerApellidoContieneIgnoreCase(txt);
+	}
+	
+	@GetMapping("/existeEmail/{email}")
+	public boolean buscarExistePorEmail(@PathVariable String email) {
+		return usuService.buscarExistePorEmail(email);
 	}
 	
 }
