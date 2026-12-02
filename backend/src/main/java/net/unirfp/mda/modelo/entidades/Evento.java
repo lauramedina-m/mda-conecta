@@ -8,6 +8,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
@@ -35,11 +36,11 @@ public class Evento {
 	private LocalDateTime fechaHora;
 	private String ubicacion;
 	
-	@OneToMany
+	@ManyToOne
 	@JoinColumn(name="CREADO_POR")
 	private Usuario creadoPor;
 	
-	@OneToMany
+	@ManyToOne
 	@JoinColumn(name="ID_MINISTERIO")
 	private Ministerio ministerio;
 	

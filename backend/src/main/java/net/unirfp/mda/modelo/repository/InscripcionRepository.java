@@ -8,7 +8,7 @@ import net.unirfp.mda.modelo.entidades.Inscripcion;
 
 public interface InscripcionRepository extends JpaRepository<Inscripcion, Integer>{
 	
-	List<Inscripcion> findByUsuarioIsNull();
-	List<Inscripcion> findByEventoId(Integer id);
+	//List<Inscripcion> findByUsuarioIsNull();
+	//List<Inscripcion> findByEventoId(int idEvento);
 
 }
