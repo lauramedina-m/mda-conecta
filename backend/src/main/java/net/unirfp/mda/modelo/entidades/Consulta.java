@@ -39,6 +39,6 @@ public class Consulta {
 	
 	@Builder.Default								 //builder.default para que lombok respete el valor por defecto
 	@Column(name="CONSULTA_ATENDIDA")
-	private boolean consultaAtendida = false;
+	private Boolean consultaAtendida = false;
 	
 }
