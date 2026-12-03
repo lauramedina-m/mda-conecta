@@ -34,4 +34,11 @@ public class UsuarioServiceImpl implements UsuarioService {
 		return usuarioRepo.existsByEmail(email);
 	}
 
+	@Override
+	public List<Usuario> buscarSinMinisterio() {
+		return usuarioRepo.findMiembrosSinMinisterio();
+	}
+
+
+
 }
