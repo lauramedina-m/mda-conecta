@@ -19,6 +19,7 @@ import net.unirfp.mda.modelo.repository.RolRepository;
 public class RolRestController {
 	
 	private RolRepository rolRepo;
+	
 	public RolRestController(RolRepository rolRepo) {
 		this.rolRepo=rolRepo;
 	}
