@@ -41,4 +41,9 @@ public class UsuarioRestController {
 		return usuService.buscarExistePorEmail(email);
 	}
 	
+	@GetMapping("/sinMinisterio")
+	public List<Usuario>buscarSinMinisterio(){
+		return usuService.buscarSinMinisterio();
+	}
+	
 }
