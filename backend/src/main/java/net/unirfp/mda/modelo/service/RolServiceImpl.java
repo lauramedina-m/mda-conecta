@@ -17,12 +17,17 @@ public class RolServiceImpl implements RolService{
 
 	@Override
 	public Rol buscarPorNombre(String nombre) {
-		return rolRepo.findByNombre(nombre);
+		return rolRepo.findByNombre(nombre.toUpperCase());
 	}
 
 	@Override
 	public List <Rol> todos() {
 		return rolRepo.findAll();
+	}
+
+	@Override
+	public Rol buscarPorId(int id) {
+		return rolRepo.findById(id).orElse(null);
 	}
 
 }
