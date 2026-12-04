@@ -5,8 +5,11 @@ import java.util.List;
 import net.unirfp.mda.modelo.entidades.Pertenencia;
 
 public interface PertenenciaService {
-	List<Pertenencia>buscarPorIdMinisterio(int idMinisterio);
-	List<Pertenencia>buscarPorIdUsuario(int idUsuario);
-	boolean buscarSiExistePorUsuarioyMinisterio(int idUsuario, int idMinisterio);
+	public List<Pertenencia> listarTodas();
+	public List<Pertenencia>buscarPorIdMinisterio(int idMinisterio);
+	public List<Pertenencia>buscarPorIdUsuario(int idUsuario);
+	public Pertenencia asignar(int idUsuario, int idMinisterio);
+	public boolean eliminar(int id);
+	
 	
 }
