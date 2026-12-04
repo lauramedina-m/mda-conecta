@@ -7,7 +7,13 @@ import net.unirfp.mda.modelo.entidades.Evento;
 
 public interface EventoService {
 	
-	List<Evento> buscarPorximosEventos(LocalDateTime ahora);
-	
-	
+	List<Evento> buscarTodos();
+    Evento buscarUno(int idEvento);
+    List<Evento> buscarProximos();
+    List<Evento> buscarPorMinisterio(int idMinisterio);
+    List<Evento> buscarSinInscripciones();
+
+    Evento insertOne(Evento evento);
+    Evento updateOne(Evento evento);
+    boolean deleteOne(int idEvento);
 }
