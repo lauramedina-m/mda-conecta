@@ -1,5 +1,6 @@
-package net.unirfp.mda.modelo.restcontroller;   // el mismo paquete que tus otros controladores
+package net.unirfp.mda.modelo.restcontroller;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import net.unirfp.mda.modelo.dto.InscripcionDto;
 import net.unirfp.mda.modelo.entidades.Inscripcion;
 import net.unirfp.mda.modelo.service.InscripcionService;
 
@@ -22,78 +24,84 @@ import net.unirfp.mda.modelo.service.InscripcionService;
 @CrossOrigin(origins = "*")
 public class InscripcionRestController {
 
-    private final InscripcionService inscripcionService;
+	private final InscripcionService inscripcionService;
 
-    public InscripcionRestController(InscripcionService inscripcionService) {
-        this.inscripcionService = inscripcionService;
-    }
+	public InscripcionRestController(InscripcionService inscripcionService) {
+		this.inscripcionService = inscripcionService;
+	}
 
-    // 1. GET /inscripciones
-    @GetMapping
-    public List<Inscripcion> todas() {
-        return inscripcionService.buscarTodas();
-    }
+	// 1. GET /inscripciones
+	@GetMapping
+	public List<InscripcionDto> todas() {
+		List<InscripcionDto> resultado = new ArrayList<>();
+		for (Inscripcion inscripcion : inscripcionService.buscarTodas()) {
+			resultado.add(InscripcionDto.convertA(inscripcion));
+		}
+		return resultado;
 
-    // 2. GET /inscripciones/1
-    @GetMapping("/{id}")
-    public ResponseEntity<?> una(@PathVariable int id) {
-        Inscripcion inscripcion = inscripcionService.buscarUno(id);
-        if (inscripcion == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No existe esa inscripción");
-        } else {
-            return ResponseEntity.ok(inscripcion);
-        }
-    }
+	}
 
-    // 3. GET /inscripciones/evento/1
-    @GetMapping("/evento/{idEvento}")
-    public List<Inscripcion> porEvento(@PathVariable int idEvento) {
-        return inscripcionService.buscarPorEvento(idEvento);
-    }
+	@GetMapping("/{id}")
+	public ResponseEntity<?> una(@PathVariable int id) {
+		Inscripcion inscripcion = inscripcionService.buscarUno(id);
+		if (inscripcion == null) {
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No existe esa inscripción");
+		} else {
+			return ResponseEntity.ok(InscripcionDto.convertA(inscripcion));
+		}
+	}
 
-    // 4. GET /inscripciones/evento/1/total
-    @GetMapping("/evento/{idEvento}/total")
-    public long totalPorEvento(@PathVariable int idEvento) {
-        return inscripcionService.contarPorEvento(idEvento);
-    }
+	@GetMapping("/evento/{idEvento}")
+	public List<InscripcionDto> porEvento(@PathVariable int idEvento) {
+		List<InscripcionDto> resultado = new ArrayList<>();
+		for (Inscripcion inscripcion : inscripcionService.buscarPorEvento(idEvento)) {
+			resultado.add(InscripcionDto.convertA(inscripcion));
+		}
 
-    // 5. GET /inscripciones/estado/PENDIENTE
-    @GetMapping("/estado/{estado}")
-    public List<Inscripcion> porEstado(@PathVariable String estado) {
-        return inscripcionService.buscarPorEstado(estado);
-    }
+		return resultado;
+	}
 
-    // 6. POST /inscripciones + JSON → 201 o 400
-    @PostMapping
-    public ResponseEntity<?> inscribir(@RequestBody Inscripcion inscripcion) {
-        Inscripcion guardada = inscripcionService.inscribir(inscripcion);
-        if (guardada == null) {
-            return ResponseEntity.badRequest().body(
-                "No se ha podido inscribir: el evento o el usuario no existen, "
-              + "ya está inscrito o faltan datos (nombre, primer apellido, email)");
-        } else {
-            return ResponseEntity.status(HttpStatus.CREATED).body(guardada);
-        }
-    }
+	@GetMapping("/evento/{idEvento}/total")
+	public long totalPorEvento(@PathVariable int idEvento) {
+		return inscripcionService.contarPorEvento(idEvento);
+	}
 
-    // 7. PUT /inscripciones/4/estado/CONFIRMADA → 200 o 404
-    @PutMapping("/{id}/estado/{estado}")
-    public ResponseEntity<?> cambiarEstado(@PathVariable int id, @PathVariable String estado) {
-        Inscripcion inscripcion = inscripcionService.cambiarEstado(id, estado);
-        if (inscripcion == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No existe esa inscripción");
-        } else {
-            return ResponseEntity.ok(inscripcion);
-        }
-    }
+	@GetMapping("/estado/{estado}")
+	public List<InscripcionDto> porEstado(@PathVariable String estado) {
+		List<InscripcionDto> resultado = new ArrayList<>();
+		for (Inscripcion inscripcion : inscripcionService.buscarPorEstado(estado)) {
+			resultado.add(InscripcionDto.convertA(inscripcion));
+		}
+		return resultado;
+	}
 
-    // 8. DELETE /inscripciones/5 → 200 o 404
-    @DeleteMapping("/{id}")
-    public ResponseEntity<?> cancelar(@PathVariable int id) {
-        if (inscripcionService.deleteOne(id)) {
-            return ResponseEntity.ok("Inscripción cancelada");
-        } else {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No existe esa inscripción");
-        }
-    }
+	@PostMapping
+	public ResponseEntity<?> inscribir(@RequestBody Inscripcion inscripcion) {
+		Inscripcion guardada = inscripcionService.inscribir(inscripcion);
+		if (guardada == null) {
+			return ResponseEntity.badRequest().body("No se ha podido inscribir: el evento o el usuario no existen, "
+					+ "ya está inscrito o faltan datos (nombre, primer apellido, email)");
+		} else {
+			return ResponseEntity.status(HttpStatus.CREATED).body(InscripcionDto.convertA(guardada));
+		}
+	}
+
+	@PutMapping("/{id}/estado/{estado}")
+	public ResponseEntity<?> cambiarEstado(@PathVariable int id, @PathVariable String estado) {
+		Inscripcion inscripcion = inscripcionService.cambiarEstado(id, estado);
+		if (inscripcion == null) {
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No existe esa inscripción");
+		} else {
+			return ResponseEntity.ok(InscripcionDto.convertA(inscripcion));
+		}
+	}
+
+	@DeleteMapping("/{id}")
+	public ResponseEntity<?> cancelar(@PathVariable int id) {
+		if (inscripcionService.deleteOne(id)) {
+			return ResponseEntity.ok("Inscripción cancelada");
+		} else {
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No existe esa inscripción");
+		}
+	}
 }
