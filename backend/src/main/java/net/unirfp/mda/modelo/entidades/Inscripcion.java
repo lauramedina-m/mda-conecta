@@ -25,30 +25,30 @@ import lombok.NoArgsConstructor;
 @Builder
 
 @Entity
-@Table(name="INSCRIPCION")
+@Table(name = "INSCRIPCION")
 public class Inscripcion {
 	@Id
-	@Column(name="ID")
+	@Column(name = "ID")
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Integer idInscripcion;           	 // INT UNSIGNED AUTO_INCREMENT PRIMARY KEY
-	private String nombre;                    	// VARCHAR (50) NOT NULL
-	@Column(name="PRIMER_APELLIDO")
-	private String primerApellido;            	 //VARCHAR (60) NOT NULL
-	@Column(name="SEGUNDO_APELLIDO")
-	private String segundoApellido;             // VARCHAR (60),
-	private String email;                       // VARCHAR (120) NOT NULL
+	private Integer idInscripcion; // INT UNSIGNED AUTO_INCREMENT PRIMARY KEY
+	private String nombre; // VARCHAR (50) NOT NULL
+	@Column(name = "PRIMER_APELLIDO")
+	private String primerApellido; // VARCHAR (60) NOT NULL
+	@Column(name = "SEGUNDO_APELLIDO")
+	private String segundoApellido; // VARCHAR (60),
+	private String email; // VARCHAR (120) NOT NULL
 	@CreationTimestamp
-	@Column(name="FECHA_INSCRIPCION")
-	private LocalDateTime fechaInscripcion;     //TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-	@Builder.Default								 //builder.default para que lombok respete el valor por defecto
-	private String estado = "CONFIRMADA"; 						//VARCHAR (20) DEFAULT 'CONFIRMADA'
-	
+	@Column(name = "FECHA_INSCRIPCION")
+	private LocalDateTime fechaInscripcion; // TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+	@Builder.Default // builder.default para que lombok respete el valor por defecto
+	private String estado = "CONFIRMADA"; // VARCHAR (20) DEFAULT 'CONFIRMADA'
+
 	@ManyToOne
-	@JoinColumn(name="USUARIO_ID")
+	@JoinColumn(name = "USUARIO_ID")
 	private Usuario usuario;
-	
+
 	@ManyToOne
-	@JoinColumn(name="EVENTO_ID")
+	@JoinColumn(name = "EVENTO_ID")
 	private Evento evento;
-	
+
 }
