@@ -1,11 +1,13 @@
-package net.unirfp.mda.modelo.restcontroller;   
+package net.unirfp.mda.modelo.restcontroller;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import net.unirfp.mda.modelo.dto.EventoDto;
 import net.unirfp.mda.modelo.entidades.Evento;
 import net.unirfp.mda.modelo.service.EventoService;
 
@@ -14,78 +16,76 @@ import net.unirfp.mda.modelo.service.EventoService;
 @CrossOrigin(origins = "*")
 public class EventoRestController {
 
-    private final EventoService eventoService;
+	private final EventoService eventoService;
 
-    public EventoRestController(EventoService eventoService) {
-        this.eventoService = eventoService;
-    }
+	public EventoRestController(EventoService eventoService) {
+		this.eventoService = eventoService;
+	}
 
-    // 1. GET /eventos → todos, ordenados por fecha
-    @GetMapping
-    public List<Evento> todos() {
-        return eventoService.buscarTodos();
-    }
+	@GetMapping
+	public List<EventoDto> todos() {
+		List<EventoDto> resultado = new ArrayList<>();
+		for (Evento evento : eventoService.buscarTodos()) {
+			resultado.add(EventoDto.convertA(evento)); // lo convierto y lo añado
+		}
+		return resultado;
+	}
 
-    // 3. GET /eventos/proximos → desde ahora en adelante
-    @GetMapping("/proximos")
-    public List<Evento> proximos() {
-        return eventoService.buscarProximos();
-    }
+	@GetMapping("/proximos")
+	public List<Evento> proximos() {
+		return eventoService.buscarProximos();
+	}
 
-    // 5. GET /eventos/sin-inscripciones
-    @GetMapping("/sin-inscripciones")
-    public List<Evento> sinInscripciones() {
-        return eventoService.buscarSinInscripciones();
-    }
+	// /eventos/sin-inscripciones
+	@GetMapping("/sin-inscripciones")
+	public List<Evento> sinInscripciones() {
+		return eventoService.buscarSinInscripciones();
+	}
 
-    // 4. GET /eventos/ministerio/3
-    @GetMapping("/ministerio/{idMinisterio}")
-    public List<Evento> porMinisterio(@PathVariable int idMinisterio) {
-        return eventoService.buscarPorMinisterio(idMinisterio);
-    }
+	@GetMapping("/ministerio/{idMinisterio}")
+	public List<Evento> porMinisterio(@PathVariable int idMinisterio) {
+		return eventoService.buscarPorMinisterio(idMinisterio);
+	}
 
-    // 2. GET /eventos/1 → 200 o 404
-    @GetMapping("/{id}")
-    public ResponseEntity<?> uno(@PathVariable int id) {
-        Evento evento = eventoService.buscarUno(id);
-        if (evento == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No existe ese evento");
-        } else {
-            return ResponseEntity.ok(evento);
-        }
-    }
+	@GetMapping("/{id}")
+	public ResponseEntity<?> uno(@PathVariable int id) {
+		Evento evento = eventoService.buscarUno(id);
+		if (evento == null) {
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No existe ese evento");
+		} else {
+			return ResponseEntity.ok(EventoDto.convertA(evento)); // convertimos antes de enviar
+		}
+	}
 
-    // 6. POST /eventos + JSON → 201 o 400
-    @PostMapping
-    public ResponseEntity<?> alta(@RequestBody Evento evento) {
-        evento.setIdEvento(null);                                  // forzar INSERT
-        Evento guardado = eventoService.insertOne(evento);
-        if (guardado == null) {
-            return ResponseEntity.badRequest().body("No se ha podido crear el evento");
-        } else {
-            return ResponseEntity.status(HttpStatus.CREATED).body(guardado);
-        }
-    }
+	@PostMapping
+	public ResponseEntity<?> alta(@RequestBody Evento evento) {
+		evento.setIdEvento(null); // forzar INSERT
+		Evento guardado = eventoService.insertOne(evento);
+		if (guardado == null) {
+			return ResponseEntity.badRequest().body("No se ha podido crear el evento");
+		} else {
+			return ResponseEntity.status(HttpStatus.CREATED).body(EventoDto.convertA(guardado));
+		}
+	}
 
-    // 7. PUT /eventos + JSON completo CON idEvento → 200 o 404
-    @PutMapping
-    public ResponseEntity<?> modificar(@RequestBody Evento evento) {
-        Evento modificado = eventoService.updateOne(evento);
-        if (modificado == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No existe ese evento");
-        } else {
-            return ResponseEntity.ok(modificado);
-        }
-    }
+	@PutMapping
+	public ResponseEntity<?> modificar(@RequestBody Evento evento) {
+		Evento modificado = eventoService.updateOne(evento);
+		if (modificado == null) {
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No existe ese evento");
+		} else {
+			return ResponseEntity.ok(EventoDto.convertA(modificado));
+		}
+	}
 
-    // 8. DELETE /eventos/5 → 200 o 409
-    @DeleteMapping("/{id}")
-    public ResponseEntity<?> borrar(@PathVariable int id) {
-        if (eventoService.deleteOne(id)) {
-            return ResponseEntity.ok("Evento eliminado");
-        } else {
-            return ResponseEntity.status(HttpStatus.CONFLICT)
-                    .body("No se ha podido borrar: no existe o tiene inscripciones");
-        }
-    }
+	@DeleteMapping("/{id}")
+	public ResponseEntity<?> borrar(@PathVariable int id) {
+		if (eventoService.deleteOne(id)) {
+			return ResponseEntity.ok("Evento eliminado");
+		} else {
+			return ResponseEntity.status(HttpStatus.CONFLICT)
+					.body("No se ha podido borrar: no existe o tiene inscripciones");
+		}
+	}
+
 }
