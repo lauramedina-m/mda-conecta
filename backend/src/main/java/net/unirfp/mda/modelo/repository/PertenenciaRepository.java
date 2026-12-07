@@ -10,4 +10,5 @@ public interface PertenenciaRepository extends JpaRepository<Pertenencia, Intege
 	List<Pertenencia> findByMinisterio_IdMinisterio(int idMinisterio);
     List<Pertenencia> findByUsuario_IdUsuario(int idUsuario);
     boolean existsByUsuario_IdUsuarioAndMinisterio_IdMinisterio(int idUsuario, int idMinisterio);
+    Pertenencia findByUsuario_IdUsuarioAndMinisterio_IdMinisterio(int idUsuario, int idMinisterio);
 }

@@ -18,12 +18,17 @@ import net.unirfp.mda.modelo.service.PertenenciaService;
 @RequestMapping("/pertenencias")
 @CrossOrigin(origins = "*")
 public class PertenenciaRestController {
-	/*
+	
 	private PertenenciaService pService;
 	
 	public PertenenciaRestController(PertenenciaService pService) {
 		this.pService=pService;
 	}
+	
+	@GetMapping("/")
+    public ResponseEntity<?> listarTodas() {
+        return ResponseEntity.status(200).body(pService.listarTodas());
+    }
 	
 	@GetMapping("/ministerio/{idMinisterio}")
 	public List<Pertenencia>buscarPorIdMinisterio(@PathVariable int idMinisterio) {
@@ -44,13 +49,13 @@ public class PertenenciaRestController {
 		return ResponseEntity.status(201).body("Usuario asignado con exito");
 	}
 	
-	@DeleteMapping("/{id}")
-	public ResponseEntity<?> eliminar(@PathVariable int id){
-		boolean eliminado = pService.eliminar(id);
+	@DeleteMapping("/baja/{idUsuario}/{idMinisterio}")
+	public ResponseEntity<?> darDeBaja(@PathVariable int idUsuario, @PathVariable int idMinisterio){
+		boolean eliminado = pService.eliminarPorUsuarioYMinisterio(idUsuario, idMinisterio);
 		if(!eliminado) {
-			return ResponseEntity.status(404).body("Pertenencia no encontrada");
+			return ResponseEntity.status(404).body("El usuario no pertenece a ese ministerio");
 		}
 		return ResponseEntity.status(200).body("Usuario dado de baja del ministerio correctamente");
 	}
- */
+ 
 }

@@ -9,7 +9,7 @@ public interface PertenenciaService {
 	public List<Pertenencia>buscarPorIdMinisterio(int idMinisterio);
 	public List<Pertenencia>buscarPorIdUsuario(int idUsuario);
 	public Pertenencia asignar(int idUsuario, int idMinisterio);
-	public boolean eliminar(int id);
+	public boolean eliminarPorUsuarioYMinisterio (int idUsuario, int idMinisterio);
 	
 	
 }
