@@ -1,1 +1,25 @@
-<p>perfil works!</p>
+<section class="tarjeta-form">
+  <h1>Mi perfil</h1>
+  <p>{{ auth.usuario()?.email }} · <strong>{{ auth.usuario()?.nombreRol }}</strong></p>
+
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <div class="campo">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" formControlName="nombre" />
+    </div>
+    <div class="campo">
+      <label for="primerApellido">Primer apellido</label>
+      <input id="primerApellido" formControlName="primerApellido" />
+    </div>
+    <div class="campo">
+      <label for="segundoApellido">Segundo apellido</label>
+      <input id="segundoApellido" formControlName="segundoApellido" />
+    </div>
+
+    @if (mensaje()) {
+      <p>{{ mensaje() }}</p>
+    }
+
+    <button class="btn-primario" type="submit" [disabled]="form.invalid">Guardar cambios</button>
+  </form>
+</section>

@@ -1,1 +1,48 @@
-<p>admin-ministerios works!</p>
+<section class="contenedor columnas">
+  <div>
+    <h1>Ministerios</h1>
+
+    <form class="fila" (ngSubmit)="crear()">
+      <input name="nuevo" [(ngModel)]="nuevoNombre" placeholder="Nuevo ministerio" aria-label="Nombre del nuevo ministerio" />
+      <button class="btn-primario" type="submit">Añadir</button>
+    </form>
+
+    <ul class="lista">
+      @for (m of ministerios(); track m.idMinisterio) {
++        <li [class.activo]="seleccionado()?.idMinisterio === m.idMinisterio">
+          <button class="enlace" (click)="verMiembros(m)">{{ m.nombre }}</button>
+          <button class="btn-peligro" (click)="eliminar(m)">Eliminar</button>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div>
+    @if (seleccionado(); as m) {
+      <h2>Miembros de {{ m.nombre }}</h2>
+
+      <form class="fila" (ngSubmit)="darDeAlta()">
+        <select name="usuario" [(ngModel)]="usuarioParaAlta" aria-label="Usuario a dar de alta">
+          <option [ngValue]="0">Elige un usuario…</option>
+          @for (u of usuarios(); track u.idUsuario) {
+            <option [ngValue]="u.idUsuario">{{ u.nombre }} {{ u.primerApellido }}</option>
+          }
+        </select>
+        <button class="btn-primario" type="submit">Dar de alta</button>
+      </form>
+
+      <ul class="lista">
+        @for (p of miembros(); track p.idPertenencia) {
+          <li>
+            <span>{{ p.nombreCompletoUsuario }}</span>
+            <button class="btn-secundario" (click)="darDeBaja(p)">Dar de baja</button>
+          </li>
+        } @empty {
+          <li>Este ministerio aún no tiene miembros.</li>
+        }
+      </ul>
+    } @else {
+      <p>Elige un ministerio de la lista para ver y gestionar sus miembros.</p>
+    }
+  </div>
+</section>

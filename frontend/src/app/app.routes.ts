@@ -3,7 +3,7 @@ import { authGuard } from './core/guards/auth-guard';
 import { adminGuard } from './core/guards/admin-guard';
 
 export const routes: Routes = [
-  // Página principal (la rellenará el Bloque 2)
+  // Página principal (la rellenará jorge)
   {
     path: '',
     loadComponent: () => import('./features/publico/pages/landing/landing').then((m) => m.Landing),

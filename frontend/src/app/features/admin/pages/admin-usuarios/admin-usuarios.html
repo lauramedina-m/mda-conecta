@@ -1,1 +1,31 @@
-<p>admin-usuarios works!</p>
+<section class="contenedor">
+  <h1>Gestión de usuarios</h1>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <table>
+    <thead>
+      <tr><th>Nombre</th><th>Email</th><th>Rol</th><th></th></tr>
+    </thead>
+    <tbody>
+      @for (u of usuarios(); track u.idUsuario) {
+        <tr>
+          <td>{{ u.nombre }} {{ u.primerApellido }}</td>
+          <td>{{ u.email }}</td>
+          <td>
+            <select (change)="cambiarRol(u, $event)" [attr.aria-label]="'Rol de ' + u.nombre">
+              @for (r of roles(); track r.idRol) {
++                <option [value]="r.nombre" [selected]="r.nombre === u.nombreRol">{{ r.nombre }}</option>
+              }
+            </select>
+          </td>
+          <td><button class="btn-peligro" (click)="eliminar(u)">Eliminar</button></td>
+        </tr>
+      } @empty {
+        <tr><td colspan="4">No hay usuarios todavía.</td></tr>
+      }
+    </tbody>
+  </table>
+</section>
