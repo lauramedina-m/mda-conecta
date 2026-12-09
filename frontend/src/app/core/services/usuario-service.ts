@@ -9,27 +9,33 @@ export class UsuarioService {
   private http = inject(HttpClient);
   private url = `${environment.apiUrl}/usuarios`;
 
+  // GET /usuarios/   (ojo: con la barra final, como en el @GetMapping("/"))
   listar(): Observable<Usuario[]> {
-    return this.http.get<Usuario[]>(this.url);
+    return this.http.get<Usuario[]>(`${this.url}/`);
   }
 
+  // GET /usuarios/{id}
   obtener(id: number): Observable<Usuario> {
     return this.http.get<Usuario>(`${this.url}/${id}`);
   }
 
+  // PUT /usuarios/actualizar/{id}
   actualizar(id: number, datos: Partial<Usuario>): Observable<Usuario> {
-    return this.http.put<Usuario>(`${this.url}/${id}`, datos);
+    return this.http.put<Usuario>(`${this.url}/actualizar/${id}`, datos);
   }
 
-  cambiarRol(id: number, rolId: number): Observable<Usuario> {
-    return this.http.put<Usuario>(`${this.url}/${id}/rol`, { rolId });
+  // PUT /usuarios/cambiarrol/{idUsuario}/{rolName}   (sin cuerpo)
+  cambiarRol(id: number, nombreRol: string): Observable<Usuario> {
+    return this.http.put<Usuario>(`${this.url}/cambiarrol/${id}/${nombreRol}`, null);
   }
 
-  eliminar(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.url}/${id}`);
+  // DELETE /usuarios/{id}   (el back responde con un texto, no con JSON)
+  eliminar(id: number): Observable<string> {
+    return this.http.delete(`${this.url}/${id}`, { responseType: 'text' });
   }
 
+  // GET /rol/
   listarRoles(): Observable<Rol[]> {
-    return this.http.get<Rol[]>(`${environment.apiUrl}/roles`);
+    return this.http.get<Rol[]>(`${environment.apiUrl}/rol/`);
   }
 }

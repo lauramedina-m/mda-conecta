@@ -1,5 +1,5 @@
-// Tabla "ministerio"
+// Igual que la entidad Ministerio
 export interface Ministerio {
-  id: number;
+  idMinisterio: number;
   nombre: string;
 }

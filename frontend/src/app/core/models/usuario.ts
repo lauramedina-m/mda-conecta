@@ -1,15 +1,15 @@
-// Tablas "rol" y "usuario" de la base de datos
+// Igual que la entidad Rol del back
 export interface Rol {
-  id: number;
-  nombre: 'ADMINISTRADOR' | 'LIDER' | 'MIEMBRO' | 'VISITANTE';
+  idRol: number;
+  nombre: string; // ADMINISTRADOR, LIDER, MIEMBRO o VISITANTE
 }
 
+// Igual que el UsuarioDto
 export interface Usuario {
-  id: number;
+  idUsuario: number;
   nombre: string;
   primerApellido: string;
   segundoApellido?: string;
   email: string;
-  rol: Rol;
-  // Sin contraseña
+  nombreRol: string;
 }
