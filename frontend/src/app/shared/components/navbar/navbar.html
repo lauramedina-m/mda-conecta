@@ -1,0 +1,19 @@
+<nav class="navbar">
+  <a routerLink="/" class="logo">MDA Conecta</a>
+  <ul>
+    <li><a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a></li>
+
+    @if (auth.esAdmin()) {
+      <li><a routerLink="/admin/usuarios" routerLinkActive="activo">Usuarios</a></li>
+      <li><a routerLink="/admin/ministerios" routerLinkActive="activo">Ministerios</a></li>
+    }
+
+    @if (auth.estaLogueado()) {
+      <li><a routerLink="/perfil" routerLinkActive="activo">Hola, {{ auth.usuario()?.nombre }}</a></li>
+      <li><button class="salir" (click)="auth.logout()">Cerrar sesión</button></li>
+    } @else {
+      <li><a routerLink="/login" routerLinkActive="activo">Iniciar sesión</a></li>
+      <li><a routerLink="/registro" class="btn-primario">Registrarse</a></li>
+    }
+  </ul>
+</nav>
