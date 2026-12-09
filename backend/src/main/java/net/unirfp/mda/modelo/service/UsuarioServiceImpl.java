@@ -16,6 +16,7 @@ public class UsuarioServiceImpl implements UsuarioService {
 	
 	public UsuarioServiceImpl (UsuarioRepository usuarioRepo, RolRepository rolRepo) {
 		this.usuarioRepo = usuarioRepo;
+		this.rolRepo = rolRepo;
 	}
 
 	@Override
