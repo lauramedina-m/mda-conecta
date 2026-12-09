@@ -1,5 +1,6 @@
 package net.unirfp.mda.modelo.restcontroller;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import net.unirfp.mda.modelo.dto.PertenenciaDto;
 import net.unirfp.mda.modelo.entidades.Pertenencia;
 import net.unirfp.mda.modelo.service.PertenenciaService;
 
@@ -25,19 +27,28 @@ public class PertenenciaRestController {
 		this.pService=pService;
 	}
 	
+	//Metodo privado para facilitar el uso de PertenenciaDto
+	private List<PertenenciaDto> convertirLista(List<Pertenencia> pertenencias) {
+        List<PertenenciaDto> listaDto = new ArrayList<>();
+        for (Pertenencia p : pertenencias) {
+            listaDto.add(PertenenciaDto.convertA(p));
+        }
+        return listaDto;
+    }
+	
 	@GetMapping("/")
     public ResponseEntity<?> listarTodas() {
-        return ResponseEntity.status(200).body(pService.listarTodas());
+        return ResponseEntity.status(200).body(convertirLista(pService.listarTodas()));
     }
 	
 	@GetMapping("/ministerio/{idMinisterio}")
-	public List<Pertenencia>buscarPorIdMinisterio(@PathVariable int idMinisterio) {
-		return pService.buscarPorIdMinisterio(idMinisterio);
+	public ResponseEntity<?>buscarPorIdMinisterio(@PathVariable int idMinisterio) {
+		return ResponseEntity.status(200).body(convertirLista(pService.buscarPorIdMinisterio(idMinisterio)));
 	}  
 	
 	@GetMapping("/idUsuario/{idUsuario}")
-	public List<Pertenencia>buscarPorIdUsuario(@PathVariable int idUsuario) {
-		return pService.buscarPorIdUsuario(idUsuario);   
+	public ResponseEntity<?>buscarPorIdUsuario(@PathVariable int idUsuario) {
+		return ResponseEntity.status(200).body(convertirLista(pService.buscarPorIdUsuario(idUsuario)));
 	}
 	
 	@PostMapping("/asignar/{idUsuario}/{idMinisterio}")
@@ -46,7 +57,7 @@ public class PertenenciaRestController {
 		if (creada == null) {
 			return ResponseEntity.status(400).body("El usuario o ministerio no existe, o ya pertenece a ese ministerio");
 		}
-		return ResponseEntity.status(201).body("Usuario asignado con exito");
+		return ResponseEntity.status(201).body(PertenenciaDto.convertA(creada));
 	}
 	
 	@DeleteMapping("/baja/{idUsuario}/{idMinisterio}")
