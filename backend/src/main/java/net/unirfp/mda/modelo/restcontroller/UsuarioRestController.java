@@ -29,7 +29,7 @@ public class UsuarioRestController {
 		this.usuService= usuService;
 	}
 	
-	// Metodo privado para usar el UsuarioDto y evitar usar muchos bucles for
+	// Metodo privado para usar el UsuarioDto y evitar usar muchos bucles for en cada endpoint 
 	private List<UsuarioDto> convertirLista(List<Usuario> usuarios) {
         List<UsuarioDto> listaDto = new ArrayList<>();
         for (Usuario u : usuarios) {
@@ -50,12 +50,13 @@ public class UsuarioRestController {
         if (usuario == null) {
             return ResponseEntity.status(404).body("Usuario no encontrado");
         }
-        return ResponseEntity.status(200).body(usuario);
+        return ResponseEntity.status(200).body(UsuarioDto.convertA(usuario));
     }
 	
 	@GetMapping("/rol/{nombreRol}")
     public ResponseEntity<?> listarPorRol(@PathVariable String nombreRol) {
-        return ResponseEntity.status(200).body(usuService.listarPorRol(nombreRol));
+		List<Usuario> usuarios = usuService.listarPorRol(nombreRol);
+        return ResponseEntity.status(200).body(convertirLista(usuarios));
     }
 	
 	@GetMapping("/email/{email}")
@@ -64,28 +65,33 @@ public class UsuarioRestController {
 		if(usuario == null) {
 			return ResponseEntity.status(404).body("No hay ningun usuario asignado a ese email");
 		}
-		return ResponseEntity.status(200).body(usuario);
+		return ResponseEntity.status(200).body(UsuarioDto.convertA(usuario));
 	}
 	
 	
 	@GetMapping("/primerApellido/{txt}")
-	public List<Usuario>porPrimerApellidoContieneIgnoreCase(@PathVariable String txt){
-		return usuService.buscarPorPrimerApellidoContieneIgnoreCase(txt);
+	public ResponseEntity<?> porPrimerApellidoContieneIgnoreCase(@PathVariable String txt){
+		List<Usuario> usuario = usuService.buscarPorPrimerApellidoContieneIgnoreCase(txt);
+		return ResponseEntity.status(200).body(convertirLista(usuario));
 	}
 	
 	
 	@GetMapping("/sinMinisterio")
-	public List<Usuario>buscarSinMinisterio(){
-		return usuService.buscarSinMinisterio();
+	public ResponseEntity<?>buscarSinMinisterio(){
+		List<Usuario> usuario = usuService.buscarSinMinisterio();
+		if(usuario == null) {
+			return ResponseEntity.status(404).body("No hay ningun usuario sin ministerio");
+		}
+		return ResponseEntity.status(200).body(convertirLista(usuario));
 	}
 	
-	@PostMapping("/")
+	@PostMapping("/registro")
 	public ResponseEntity<?> registrar(@RequestBody Usuario usuario) {
         Usuario registrado = usuService.registrar(usuario);
         if (registrado == null) {
         	return ResponseEntity.status(400).body("El email ya está registrado");
         }
-        return ResponseEntity.status(201).body(registrado);
+        return ResponseEntity.status(201).body(UsuarioDto.convertA(registrado));
 	
 	}
 	
@@ -95,16 +101,16 @@ public class UsuarioRestController {
 	    if (usuario == null) {
 	        return ResponseEntity.status(401).body("Email o contraseña incorrectos");
 	    }
-	    return ResponseEntity.status(200).body(usuario);
+	    return ResponseEntity.status(200).body(UsuarioDto.convertA(usuario));
 	}
 	
-	@PutMapping("/{id}")
+	@PutMapping("/actualizar/{id}")
     public ResponseEntity<?> actualizar(@PathVariable int id, @RequestBody Usuario datosNuevos) {
         Usuario actualizado = usuService.actualizar(id, datosNuevos);
         if (actualizado == null) {
             return ResponseEntity.status(404).body("Usuario no encontrado");
         }
-        return ResponseEntity.status(200).body(actualizado);
+        return ResponseEntity.status(200).body(UsuarioDto.convertA(actualizado));
     }
 	
 	@PutMapping("/cambiarrol/{idUsuario}/{rolName}")
@@ -113,7 +119,7 @@ public class UsuarioRestController {
         if (actualizado == null) {
             return ResponseEntity.status(404).body("Usuario o rol no encontrado");
         }
-        return ResponseEntity.status(200).body(actualizado);
+        return ResponseEntity.status(200).body(UsuarioDto.convertA(actualizado));
     }
 	
 	@DeleteMapping("/{id}")
