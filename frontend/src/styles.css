@@ -1,0 +1,45 @@
+/* ===== Guía de estilos MDA Conecta (Design Tokens) ===== */
+:root {
+  --color-primario: #FF6B00;
+  --color-primario-hover: #E65100;
+  --color-oscuro: #121212;
+  --color-claro: #FFFFFF;
+
+  --fuente-titulos: 'Montserrat', sans-serif;
+  --fuente-texto: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  color: var(--color-oscuro);
+}
+
+h1, h2, h3 { font-family: var(--fuente-titulos); }
+
+.btn-primario {
+  background: var(--color-primario);
+  color: var(--color-claro);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-primario:hover { background: var(--color-primario-hover); }
+
+/* ===== Formularios y tablas (compartido por todas las páginas) ===== */
+.contenedor { max-width: 960px; margin: 0 auto; padding: 2rem 1rem; }
+.tarjeta-form { max-width: 420px; margin: 3rem auto; padding: 2rem; border: 1px solid #eee; border-radius: 12px; }
+.campo { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 1rem; }
+.campo input, .campo select { padding: 0.65rem; font-size: 1rem; border: 1px solid #ccc; border-radius: 8px; font-family: inherit; }
+.campo input:focus, .campo select:focus { outline: 2px solid var(--color-primario); border-color: transparent; }
+.error { color: #c62828; font-size: 0.9rem; margin: 0.2rem 0 0; }
+.ok { color: #2e7d32; }
+.btn-primario:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-secundario { background: none; border: 1px solid var(--color-oscuro); padding: 0.4rem 0.9rem; border-radius: 8px; cursor: pointer; }
+.btn-peligro { background: none; border: 1px solid #c62828; color: #c62828; padding: 0.4rem 0.9rem; border-radius: 8px; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.6rem; border-bottom: 1px solid #eee; }/* You can add global styles to this file, and also import other style files */
