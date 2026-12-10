@@ -3,20 +3,110 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
-  background: var(--color-oscuro);
+  background: #fff;
 }
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   font-family: var(--fuente-titulos);
   font-weight: 800;
-  color: var(--color-primario);
+  color: #000;
   text-decoration: none;
   font-size: 1.4rem;
 }
+.logo img {
+  height: 60px;
+  width: auto;
+}
+
 ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
-a { color: var(--color-claro); text-decoration: none; }
-a.activo, a:hover { color: var(--color-primario); }
+a { color: var(--color-oscuro); text-decoration: none; }
 ul { align-items: center; flex-wrap: wrap; }
 .btn-primario { color: var(--color-claro); padding: 0.5rem 1rem; }
 .btn-primario:hover { color: var(--color-claro); }
-.salir { background: none; border: none; color: var(--color-claro); cursor: pointer; font: inherit; }
+.salir { background: none; border: none; color: var(--color-oscuro); cursor: pointer; font: inherit; }
 .salir:hover { color: var(--color-primario); }
+
+
+.navbar > ul > li > a {
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;  /* línea invisible */
+}
+
+/* El  línea naranja*/
+.navbar > ul > li > a.activo {
+  border-bottom-color: var(--color-primario);
+}
+a:hover { color: var(--color-primario); }
+
+
+/* Submenú */
+.desplegable {
+  position: relative;
+}
+.desplegable-titulo {
+  cursor: pointer;
+  color: var(--color-oscuro);
+}
+.desplegable:hover .desplegable-titulo {
+  color: var(--color-primario);
+}
+
+/* El submenú: */
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;          
+  left: 0;
+  flex-direction: column;
+  gap: 0;
+  min-width: 180px;
+  padding: 0.5rem 0;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  z-index: 10;         
+}
+
+/* Al pasar el ratón */
+.desplegable:hover .submenu {
+  display: flex;
+}
+
+.submenu a {
+  display: block;
+  padding: 0.5rem 1rem;
+}
+.submenu a:hover {
+  background: #f2f2f2;
+}
+/* adaptacion a pantallas pequeñas. Logo arriba izq  y menu abajo */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;    /* todo pegado a la izquierda */
+    gap: 0.8rem;
+    padding: 1rem;
+  }
+
+  .navbar > ul {
+    justify-content: flex-start;  /* enlaces también a la izquierda */
+    gap: 1rem;
+  }
+}
+/* adaptacion a moviles. Logo arriba centrado y menu abajo */
+@media (max-width: 480px) {
+  .navbar {
+    align-items: center;        
+  }
+
+  .navbar > ul {
+    justify-content: center;    /* enlaces también al centro */
+  }
+
+  .logo-texto {
+    align-items: center;        
+    text-align: center;
+  }
+}
