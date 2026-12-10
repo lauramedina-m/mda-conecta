@@ -17,3 +17,21 @@
     </div>
   </div>
 </section>
+
+<!-- HORARIOS -->
+<section id="reuniones" class="seccion seccion-gris">
+  <div class="contenedor-seccion">
+    <p class="etiqueta">TE ESPERAMOS</p>
+    <h2>Horarios.</h2>
+
+    <div class="rejilla-horarios">
+      @for (h of horarios; track h.titulo) {
+        <div class="tarjeta-horario">
+          <p class="horario-titulo">{{ h.titulo }}</p>
+          <p class="horario-cuando">{{ h.cuando }}</p>
+          <p class="horario-texto">{{ h.descripcion }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
