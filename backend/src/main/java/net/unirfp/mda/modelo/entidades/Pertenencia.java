@@ -45,5 +45,7 @@ public class Pertenencia {
 	@JoinColumn(name="MINISTERIO_ID")
 	private Ministerio ministerio;
 	
-	
+	@Builder.Default
+    @Column(name = "ES_LIDER")
+    private Boolean esLider = false;
 }
