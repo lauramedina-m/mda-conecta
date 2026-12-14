@@ -14,4 +14,16 @@ INSERT INTO usuario
 VALUES
 ('Diego', 'Romero', 'diego.romero@gmail.com',
 '1993diego', 3);
+select * from usuario;
+
+USE mda;
+
+ALTER TABLE material
+    ADD COLUMN ministerio_id INT UNSIGNED NULL AFTER subido_por_id;
+
+ALTER TABLE material
+    ADD CONSTRAINT fk_material_ministerio
+    FOREIGN KEY (ministerio_id)
+    REFERENCES ministerio(id)
+    ON DELETE SET NULL;
 
