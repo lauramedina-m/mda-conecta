@@ -42,4 +42,9 @@ public class Material {
 	@ManyToOne
 	@JoinColumn(name = "SUBIDO_POR_ID")
 	private Usuario subidoPor;
+	
+	@ManyToOne
+    @JoinColumn(name = "MINISTERIO_ID")
+    private Ministerio ministerio;
+	
 }

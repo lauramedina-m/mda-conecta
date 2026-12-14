@@ -11,6 +11,7 @@ import java.time.LocalDateTime;
 
 public interface MaterialRepository extends JpaRepository<Material, Integer>{
 
-	//List<Material> findByFechaSubida(LocalDateTime fechaSubida);
-	
+	List<Material> findAllByOrderByFechaSubidaDesc();
+
+    List<Material> findByMinisterio_IdMinisterioOrderByFechaSubidaDesc(Integer idMinisterio);
 }
