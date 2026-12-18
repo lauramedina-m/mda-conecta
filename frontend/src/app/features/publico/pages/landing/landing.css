@@ -103,6 +103,13 @@
   padding: 0 32px;
 }
 
+.dos-columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 56px;
+  align-items: center;
+}
+
 .etiqueta {
   margin: 0 0 8px;
   font-size: 14px;
@@ -151,4 +158,82 @@
 .horario-texto {
   font-size: 16px;
   color: #4B5563;
+}
+
+/* ===== EN DIRECTO ===== */
+.directo {
+  padding: 120px 0;
+  background-color: #121212;
+  color: #FFFFFF;
+}
+
+.directo-etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 24px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #D1D5DB;
+}
+
+.linea {
+  width: 56px;
+  height: 2px;
+  background: #FF6B00;
+}
+
+.directo-titulo {
+  margin: 0 0 32px;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(64px, 9vw, 120px);
+  line-height: 0.9;
+  letter-spacing: -4px;
+}
+
+.directo-intro {
+  margin: 0 0 32px;
+  max-width: 520px;
+  font-size: 20px;
+  line-height: 1.6;
+  color: #9CA3AF;
+}
+
+.directo-enlace {
+  font-size: 18px;
+  font-weight: 600;
+  color: #FF8A3D;
+  text-decoration: none;
+}
+
+.directo-enlace:hover {
+  color: #FF6B00;
+  text-decoration: underline;
+}
+
+.directo-foto {
+  position: relative;
+}
+
+.directo-horario {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  padding: 14px 20px;
+  background: #FFFFFF;
+  color: #121212;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  z-index: 1;
+}
+
+.directo-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 70% center;
+  display: block;
 }
