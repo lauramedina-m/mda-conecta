@@ -53,10 +53,42 @@
     </div>
 
     <div class="directo-foto">
-      <span class="directo-horario">DOMINGOS · 11:00</span>
+      <span class="directo-horario">VIERNES 19:30 · DOMINGOS · 11:00</span>
       <img src="img/en_directo.jpg" class="directo-img"
      alt="Miembro del equipo de transmisión grabando la alabanza con una cámara">
     </div>
 
+  </div>
+</section>
+
+<!-- PRÓXIMOS EVENTOS -->
+<section class="seccion">
+  <div class="contenedor-seccion">
+    <div class="cabecera-seccion">
+      <div>
+        <p class="etiqueta">AGENDA</p>
+        <h2>Próximos eventos</h2>
+      </div>
+      <a routerLink="/eventos" class="enlace-mas">Ver todos los eventos →</a>
+    </div>
+
+    <div class="rejilla-eventos">
+      @for (ev of eventos(); track ev.idEvento) {
+        <article class="tarjeta-evento">
+          <div class="evento-imagen">[IMAGEN DEL EVENTO]</div>
+          <div class="evento-cuerpo">
+            <div class="evento-meta">
+              <span class="chapa">{{ ev.nombreMinisterio }}</span>
+              <span class="evento-fecha">{{ ev.fechaHora | date: 'dd/MM/yyyy · HH:mm' }}</span>
+            </div>
+            <h3 class="evento-titulo">{{ ev.titulo }}</h3>
+            <p class="evento-lugar">{{ ev.ubicacion }}</p>
+            <a routerLink="/eventos" class="btn btn-naranja btn-pequeno">Inscribirme</a>
+          </div>
+        </article>
+      } @empty {
+        <p class="sin-eventos">Ahora mismo no hay eventos programados. ¡Vuelve pronto!</p>
+      }
+    </div>
   </div>
 </section>
