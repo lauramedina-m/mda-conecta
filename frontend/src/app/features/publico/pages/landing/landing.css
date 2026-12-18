@@ -237,3 +237,101 @@
   object-position: 70% center;
   display: block;
 }
+
+/* ===== PRÓXIMOS EVENTOS ===== */
+.cabecera-seccion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.cabecera-seccion h2 {
+  margin: 0;
+}
+
+.enlace-mas {
+  font-weight: 600;
+  color: #A04100;
+  text-decoration: none;
+}
+
+.enlace-mas:hover {
+  text-decoration: underline;
+}
+
+.rejilla-eventos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.tarjeta-evento {
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.evento-imagen {
+  height: 160px;
+  background: #F8F9FA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6B7280;
+  font-size: 14px;
+}
+
+.evento-cuerpo {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  flex-grow: 1;
+}
+
+.evento-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.chapa {
+  background: #FFF3E0;
+  color: #7A3200;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.evento-fecha {
+  font-size: 14px;
+  color: #4B5563;
+}
+
+.evento-titulo {
+  margin: 0;
+  font-size: 22px;
+}
+
+.evento-lugar {
+  margin: 0;
+  color: #4B5563;
+  flex-grow: 1;
+}
+
+.btn-pequeno {
+  padding: 12px 22px;
+  font-size: 15px;
+}
+
+.sin-eventos {
+  color: #4B5563;
+}
