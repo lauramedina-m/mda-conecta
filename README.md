@@ -123,7 +123,7 @@ docs/       Diagramas y diseño
 | | Integrante |
 |---|---|
 | 👩‍💻 | **Laura Medina** · [GitHub](https://github.com/lauramedina-m) · [LinkedIn](https://www.linkedin.com/in/lauramedinam/) |
-| 👨‍💻 | **Jorge Toro** · [GitHub](https://github.com/JorgeToroP) | · [LinkedIn](https://www.linkedin.com/in/jorgetoropi/)
+| 👨‍💻 | **Jorge Toro** · [GitHub](https://github.com/JorgeToroP) · [LinkedIn](https://www.linkedin.com/in/jorgetoropi/) |
 | 👩‍💻 | **Andrea Corzo** · [GitHub](https://github.com/andreacorzo16) |
 
 Tutores: Tomás Escudero y César Carrión · UNIR FP, 2026
