@@ -93,7 +93,7 @@ docs/       Diagramas y diseño
 - **Consultas independientes** de los usuarios, con un campo `consulta_atendida` para el panel de administración.
 
 <p align="center">
-  <img src="docs/diagrama-er.png" alt="Diagrama entidad-relación" width="750">
+  <img src="Docs/diagrama-er.png" alt="Diagrama entidad-relación" width="750">
 </p>
 
 
@@ -107,22 +107,22 @@ Sistema de diseño propio, minimalista y responsive (rejilla de 12 / 8 / 4 colum
 - Antes de programar se hicieron **wireframes a mano y wireflows** de los recorridos principales.
 
 <p align="center">
-  <img src="docs/paleta-colores.png" alt="Paleta de colores" width="260">
+  <img src="Docs/paleta-colores.png" alt="Paleta de colores" width="260">
   &nbsp;&nbsp;
-  <img src="docs/logo-variantes.png" alt="Variantes del logo" width="420">
+  <img src="Docs/logo-variantes.png" alt="Variantes del logo" width="420">
 </p>
 
 <details>
 <summary><b>Ver wireflows y componentes</b></summary>
 
 **Inscripción a un evento**
-<img src="docs/wireflow-inscripcion.png" alt="Wireflow de inscripción">
+<img src="Docs/wireflow-inscripcion.png" alt="Wireflow de inscripción">
 
 **Formulario de contacto**
-<img src="docs/wireflow-contacto.png" alt="Wireflow de contacto">
+<img src="Docs/wireflow-contacto.png" alt="Wireflow de contacto">
 
 **Botones y estados**
-<img src="docs/componentes-ui.png" alt="Componentes UI">
+<img src="Docs/componentes-ui.png" alt="Componentes UI">
 </details>
 
 ## 🔌 Endpoints principales
