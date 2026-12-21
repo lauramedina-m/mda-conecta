@@ -96,50 +96,6 @@ docs/       Diagramas y diseño
   <img src="Docs/diagrama-er.png" alt="Diagrama entidad-relación" width="750">
 </p>
 
-
-## 🎨 Diseño (UI/UX)
-
-Sistema de diseño propio, minimalista y responsive (rejilla de 12 / 8 / 4 columnas):
-
-- **Colores** sacados del logo de la iglesia: naranja `#FF6B00` para las acciones, `#E65100` para hover y `#121212` para textos, con un 85 % de espacio en blanco.
-- **Tipografías:** Montserrat para títulos e Inter para el texto.
-- **Iconos:** Material Symbols Outlined.
-- Antes de programar se hicieron **wireframes a mano y wireflows** de los recorridos principales.
-
-<p align="center">
-  <img src="Docs/paleta-colores.png" alt="Paleta de colores" width="260">
-  &nbsp;&nbsp;
-  <img src="Docs/logo-variantes.png" alt="Variantes del logo" width="420">
-</p>
-
-<details>
-<summary><b>Ver wireflows y componentes</b></summary>
-
-**Inscripción a un evento**
-<img src="Docs/wireflow-inscripcion.png" alt="Wireflow de inscripción">
-
-**Formulario de contacto**
-<img src="Docs/wireflow-contacto.png" alt="Wireflow de contacto">
-
-**Botones y estados**
-<img src="Docs/componentes-ui.png" alt="Componentes UI">
-</details>
-
-## 🔌 Endpoints principales
-
-| Recurso | Ejemplos |
-|---|---|
-| `/usuarios` | `POST /login`, `POST /registro`, `PUT /cambiarrol/{idUsuario}/{rol}`, `GET /sinMinisterio` |
-| `/ministerios` | CRUD de ministerios |
-| `/pertenencias` | `POST /asignar/{idUsuario}/{idMinisterio}`, `DELETE /baja/{idUsuario}/{idMinisterio}` |
-| `/eventos` | `GET /proximos`, `GET /sin-inscripciones` |
-| `/inscripciones` | `GET /evento/{idEvento}`, `GET /evento/{idEvento}/total` |
-| `/turnos` | `GET /ministerio/{id}`, `GET /idUsuario/{id}` |
-| `/materiales` | `POST /subir` (multipart), `GET /{id}/descargar` |
-| `/consultas` | `GET /pendientes`, `PUT /{id}/atendida` |
-
-Con el backend arrancado, la documentación completa está en **Swagger**: http://localhost:8087/swagger-ui.html
-
 ## 🚀 Cómo ejecutarlo en local
 
 **Requisitos:** Java 25, Node.js y npm, MySQL o MariaDB (por ejemplo con XAMPP)
@@ -166,8 +122,8 @@ Con el backend arrancado, la documentación completa está en **Swagger**: http:
 
 | | Integrante |
 |---|---|
-| 👩‍💻 | **Laura Medina** · [GitHub](https://github.com/lauramedina-m) · [LinkedIn](ENLACE_LINKEDIN) |
-| 👨‍💻 | **Jorge Toro** · [GitHub](https://github.com/JorgeToroP) |
+| 👩‍💻 | **Laura Medina** · [GitHub](https://github.com/lauramedina-m) · [LinkedIn](https://www.linkedin.com/in/lauramedinam/) |
+| 👨‍💻 | **Jorge Toro** · [GitHub](https://github.com/JorgeToroP) | · [LinkedIn](https://www.linkedin.com/in/jorgetoropi/)
 | 👩‍💻 | **Andrea Corzo** · [GitHub](https://github.com/andreacorzo16) |
 
 Tutores: Tomás Escudero y César Carrión · UNIR FP, 2026
