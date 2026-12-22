@@ -1,6 +1,73 @@
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.logo img { width: 80px; }
+
+.footer h3 { margin: 0 0 0.75rem; }
+
+.footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer li { margin-bottom: 0.6rem; }
+
+.footer a { 
+  color: var(--color-claro);
+  text-decoration: none;
+ }
+.footer a:hover { color: var(--color-primario); }
+
 .footer {
+  padding: 5rem max(1rem, calc((100% - 1560px) / 2)) 2rem;
   background: var(--color-oscuro);
   color: var(--color-claro);
-  text-align: center;
-  padding: 1.5rem;
+  border-top: 3px solid var(--color-primario);
+}
+
+.columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 2.5rem;
+}
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.9rem;
+}
+
+.barra p { margin: 0; }
+
+.legal {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.redes a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.redes i {
+  width: auto;
+  font-size: 1.5rem;
+}
+
+.redes a {
+  display: inline-block;
+  margin-right: 1.25rem;
 }
